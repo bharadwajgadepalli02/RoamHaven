@@ -45,30 +45,32 @@
                     <i class="fa-regular fa-circle-question me-1"></i>Help
                 </a>
 
-                <!-- Theme Color Palette Dropdown -->
-                <div class="dropdown ms-2 me-1">
-                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1" type="button" id="colorThemeDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Choose Accent Color">
-                        <span class="theme-circle-preview" id="currentThemeCircle"></span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow p-2" aria-labelledby="colorThemeDropdown" style="min-width: 175px;">
-                        <li><h6 class="dropdown-header px-2 py-1 small text-uppercase fw-bold">Accent Color</h6></li>
-                        <li>
-                            <div class="d-flex flex-wrap gap-2 justify-content-center p-1">
-                                <button type="button" class="color-palette-btn active" data-color="#0d6efd" data-hover="#0b5ed7" style="background-color: #0d6efd;" title="Ocean Blue (Default)"></button>
-                                <button type="button" class="color-palette-btn" data-color="#059669" data-hover="#047857" style="background-color: #059669;" title="Emerald Green"></button>
-                                <button type="button" class="color-palette-btn" data-color="#fe424d" data-hover="#e0323c" style="background-color: #fe424d;" title="Sunset Coral"></button>
-                                <button type="button" class="color-palette-btn" data-color="#7c3aed" data-hover="#6d28d9" style="background-color: #7c3aed;" title="Royal Violet"></button>
-                                <button type="button" class="color-palette-btn" data-color="#d97706" data-hover="#b45309" style="background-color: #d97706;" title="Warm Amber"></button>
-                                <button type="button" class="color-palette-btn" data-color="#e11d48" data-hover="#be123c" style="background-color: #e11d48;" title="Rose Pink"></button>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+                <!-- Theme & Mode Controls -->
+                <div class="d-flex align-items-center gap-2 mt-2 mt-md-0 ms-md-2">
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1" type="button" id="colorThemeDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Choose Accent Color">
+                            <span class="theme-circle-preview" id="currentThemeCircle"></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow p-2" aria-labelledby="colorThemeDropdown" style="min-width: 175px;">
+                            <li><h6 class="dropdown-header px-2 py-1 small text-uppercase fw-bold">Accent Color</h6></li>
+                            <li>
+                                <div class="d-flex flex-wrap gap-2 justify-content-center p-1">
+                                    <button type="button" class="color-palette-btn active" data-color="#0d6efd" data-hover="#0b5ed7" style="background-color: #0d6efd;" title="Ocean Blue (Default)"></button>
+                                    <button type="button" class="color-palette-btn" data-color="#059669" data-hover="#047857" style="background-color: #059669;" title="Emerald Green"></button>
+                                    <button type="button" class="color-palette-btn" data-color="#fe424d" data-hover="#e0323c" style="background-color: #fe424d;" title="Sunset Coral"></button>
+                                    <button type="button" class="color-palette-btn" data-color="#7c3aed" data-hover="#6d28d9" style="background-color: #7c3aed;" title="Royal Violet"></button>
+                                    <button type="button" class="color-palette-btn" data-color="#d97706" data-hover="#b45309" style="background-color: #d97706;" title="Warm Amber"></button>
+                                    <button type="button" class="color-palette-btn" data-color="#e11d48" data-hover="#be123c" style="background-color: #e11d48;" title="Rose Pink"></button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
 
-                <!-- Dark / Light Mode Toggle Button -->
-                <button class="btn btn-sm btn-outline-secondary ms-1 d-flex align-items-center justify-content-center" id="darkModeToggle" type="button" title="Toggle Light / Dark Mode">
-                    <i class="fa-solid fa-moon" id="darkModeIcon"></i>
-                </button>
+                    <!-- Dark / Light Mode Toggle Button -->
+                    <button class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center" id="darkModeToggle" type="button" title="Toggle Light / Dark Mode">
+                        <i class="fa-solid fa-moon" id="darkModeIcon"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
