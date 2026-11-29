@@ -15,7 +15,7 @@ cloudinary.v2 = cloudinary;
 const storage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: {
-        folder: "wanderlust_DEV",
+        folder: process.env.CLOUDINARY_FOLDER || "roamhaven_DEV",
         allowed_formats: ["png", "jpg", "jpeg"],
     },
 });

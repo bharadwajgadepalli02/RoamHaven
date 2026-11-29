@@ -1,32 +1,28 @@
-.starability-basic {
-    display: block;
-    position: relative;
-    width: 150px;
-    min-height: 30px;
-    padding: 0;
-    border: none;
-}
+/* Starability-slot Accessible Pure CSS Star Rating (based on LunarLogic/starability) */
 
-.starability-basic > input {
-    position: absolute;
-    margin-right: -100%;
-    opacity: 0;
-}
-
-.starability-basic > input:checked ~ label,
-.starability-basic > input:focus ~ label,
-.starability-basic > input:hover ~ label {
-    background-position: 0 -30px;
-}
-
-.starability-basic > input:hover ~ label {
-    color: #ffd700;
+@keyframes star-slot {
+    0% {
+        transform: translateY(-8px) scale(0.9);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(3px) scale(1.15);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
 }
 
 .starability-slot {
-    display: flex;
+    display: inline-flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
+    border: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    min-height: 35px;
 }
 
 .starability-slot input {
@@ -35,24 +31,49 @@
 
 .starability-slot label {
     cursor: pointer;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     color: #ccc;
-    font-size: 24px;
-    line-height: 30px;
+    font-size: 26px;
+    line-height: 32px;
     text-align: center;
-    transition: color 0.2s ease;
+    transition: color 0.15s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    user-select: none;
 }
 
 .starability-slot label:before {
     content: '\2605';
 }
 
+/* Checked Star State with Slot Animation */
 .starability-slot input:checked ~ label {
     color: #f5a623;
+    animation: star-slot 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* Unrated State: Guarantee all stars remain grey before any rating is picked */
+.starability-slot input.input-no-rate:checked ~ label {
+    color: #ccc !important;
+    animation: none !important;
+}
+
+/* Hover State */
 .starability-slot label:hover,
 .starability-slot label:hover ~ label {
-    color: #f5a623;
+    color: #f5a623 !important;
+    transform: scale(1.18);
+}
+
+/* Focus State for Accessibility */
+.starability-slot input:focus ~ label {
+    outline: none;
+}
+
+/* Starability Result (View Mode) */
+.starability-result {
+    display: inline-block;
+    position: relative;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
 }

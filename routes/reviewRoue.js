@@ -42,8 +42,6 @@ reviewRouter.delete(
             req.flash("error", "Review not found!");
             return res.redirect(`/Listings/${id}`);
         }
-        console.log("Deleted Review:", review);
-        console.log("Review deleted from the Listing:", listing);
         req.flash("update", "Review deleted successfully");
         res.redirect(`/Listings/${id}`);
     })

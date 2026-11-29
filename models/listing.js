@@ -66,16 +66,13 @@ const listingSchema = new Schema({
     },
 });
 
-listingSchema.post("findOneAndDelete",
-    async (listing) => {
-        if (listing) {
-            const deletedReviews = await Review.deleteMany({
-                _id: { $in: listing.reviews },
-            });
-            console.log("Deleted Reviews:", deletedReviews);
-        }
+listingSchema.post("findOneAndDelete", async (listing) => {
+    if (listing) {
+        await Review.deleteMany({
+            _id: { $in: listing.reviews },
+        });
     }
-);
+});
 
 const Listing = mongoose.model("Listing", listingSchema);
 export { Listing };

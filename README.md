@@ -1,195 +1,213 @@
 # RoamHaven 🌍✈️
 
-RoamHaven is a production-grade full-stack web application for discovering, hosting, and managing vacation rentals and unique travel destinations. Built with Node.js, Express, MongoDB, and EJS, it features dynamic search, category filtering, tax calculations, server-side pagination, interactive maps powered by Mapbox, customizable 6-color accent themes, light/dark mode, and user authentication with role-based access control.
+[![Node.js](https://img.shields.io/badge/Node.js-v24.20.0-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-v5.3.0-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-v9.11-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![Cloudinary](https://img.shields.io/badge/Cloudinary-Media_API-3448C5?logo=cloudinary&logoColor=white)](https://cloudinary.com/)
+[![Mapbox](https://img.shields.io/badge/Mapbox_GL-v3.0.1-000000?logo=mapbox&logoColor=white)](https://www.mapbox.com/)
+[![Render](https://img.shields.io/badge/Render-Deployed_Live-46E3B7?logo=render&logoColor=white)](https://roamhaven-w7sd.onrender.com/Listings)
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
+
+> **"The freedom to roam the world, with the comfort of a haven to call home."**
+
+**RoamHaven** is a production-grade full-stack vacation rental and travel discovery platform engineered from the ground up. Built with Node.js, Express 5, MongoDB Atlas, and modern ES Modules, it features real-time search, category filtering, a dynamic multi-tier taxation engine, server-side pagination, interactive geospatial mapping with Mapbox, a 6-color accent theme switcher with zero-flicker light/dark mode, and role-based access control.
+
+🌐 **Live Application:** [https://roamhaven-w7sd.onrender.com/Listings](https://roamhaven-w7sd.onrender.com/Listings)  
+💻 **GitHub Repository:** [https://github.com/bharadwajgadepalli02/RoamHaven](https://github.com/bharadwajgadepalli02/RoamHaven)
 
 ---
 
-## 🚀 Key Features
+## 🚀 Key Engineering Highlights
 
-- **Multi-Field Search**: Instant search matching across listing title, location (city), or country via the top navigation bar with regex escaping.
-- **Category Filtering**: Airbnb-style responsive icon slider supporting 11 distinct categories (*Trending, Rooms, Iconic Cities, Mountains, Castles, Amazing Pools, Camping, Farms, Arctic, Domes, Boats*).
-- **Interactive Tax Toggle**: Dynamic switch to reveal total price inclusive of 18% GST with session memory preservation across navigation.
-- **Server-Side Pagination**: Efficient paginated querying (9 listings per page) retaining active search and category filter parameters across pages.
-- **Interactive Mapbox Maps**: GeoJSON coordinates integration with forward geocoding via `@mapbox/mapbox-sdk` and interactive Mapbox GL JS map views with custom markers and popups on listing details pages.
-- **Reviews & 5-Star Ratings**: Starability CSS 5-star rating selector and reviews feed with cascade deletion when a listing is removed.
-- **Full CRUD Listing Management**: Complete create, read, update, and delete functionality for properties with category assignment and image preview.
-- **Authentication & Authorization**: User registration, salted hashing, and session management via **Passport.js** and **passport-local-mongoose**, with route protection ensuring only owners can edit/delete listings.
-- **Production Session Storage**: Persistent MongoDB session store using **`connect-mongo`** to prevent memory leaks when deployed in cloud environments.
-- **Two-Tier Validation**: Client-side validation using Bootstrap 5 and server-side schema verification powered by **Joi**.
-- **Centralized Error Architecture**: Custom error handling leveraging `wrapAsync` wrapper and `ExpressError` class.
+### 1. 🎨 Dynamic Theme Engine & Zero-Flicker Light/Dark Mode
+- **6 Accent Colors**: Ocean Blue (`#0d6efd`), Emerald Green (`#059669`), Sunset Coral (`#fe424d`), Royal Violet (`#7c3aed`), Amber Gold (`#f59e0b`), and Rose Pink (`#ec4899`).
+- **Zero-Flicker Hydration**: Utilizes an immediate-execution script in `<head>` to read preferences from `localStorage` before the DOM renders, preventing Flash of Unstyled Content (FOUC).
+- **CSS Custom Properties**: Full UI adaptability across cards, navbars, forms, and accordions via `:root` and `[data-bs-theme="dark"]`.
+
+### 2. 💰 Real-World Multi-Tier Tax Engine
+- Replaced flat tax rates with real-world **per-listing GST brackets (5%, 12%, 18%, 28%)**.
+- **Live Price Preview**: Instant calculation preview on creation and editing forms based on user inputs.
+- **Persistent Toggle Switch**: Global tax toggle remembers user preferences across page navigation via `localStorage`.
+
+### 3. 🗺️ Geospatial Intelligence with Mapbox GL JS
+- Integrated forward geocoding via `@mapbox/mapbox-sdk` to convert locations into GeoJSON `Point` coordinates `[longitude, latitude]`.
+- Interactive Mapbox maps render on listing detail pages with markers dynamically synchronized to match the active accent palette.
+
+### 4. ☁️ Cloud Media Storage with Transactional Rollbacks
+- Multi-part media handling powered by **Multer** and **Cloudinary** (`multer-storage-cloudinary`).
+- **Rollback Safeguards**: Automatically deletes newly uploaded images from Cloudinary if listing creation, database persistence, or Joi schema validation fails, preventing cloud storage leaks.
+- Replaces old images upon updates and purges associated media upon listing deletion.
+
+### 5. ⭐ Accessible Star Rating (`starability-slot`)
+- Implements accessible pure-CSS star rating animations based on [LunarLogic/starability](https://github.com/LunarLogic/starability).
+- Features slot-machine keyframe roll transitions (`@keyframes star-slot`) with guaranteed neutral unrated states prior to selection.
+
+### 6. 🛡️ Enterprise Security & Session Clustering
+- **Clustered Session Store**: Sessions persisted in MongoDB Atlas using `connect-mongo` with a 24-hour touch throttle.
+- **Reverse-Proxy Compliance**: Configured `app.set("trust proxy", 1)` and secure HTTPS cookies for production cloud hosting.
+- **Authentication**: Salted PBKDF2 password hashing and session management with **Passport.js**.
+- **Two-Tier Validation**: Client-side Bootstrap feedback paired with server-side schema verification powered by **Joi**.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Backend Runtime**: [Node.js](https://nodejs.org/) (ES Modules, `>=20.0.0`), [Express.js](https://expressjs.com/)
-- **Database & ODM**: [MongoDB](https://www.mongodb.com/), [Mongoose 9](https://mongoosejs.com/)
-- **Mapping & Geocoding**: [Mapbox GL JS](https://www.mapbox.com/mapbox-gljs), [@mapbox/mapbox-sdk](https://github.com/mapbox/mapbox-sdk-js)
-- **Sessions & Cloud Auth**: [connect-mongo](https://github.com/jdesboeufs/connect-mongo), [express-session](https://github.com/expressjs/session), [Passport.js](https://www.passportjs.org/)
-- **Validation**: [Joi](https://joi.dev/)
-- **Templating & UI**: [EJS](https://ejs.co/), [ejs-mate](https://github.com/JacksonTian/ejs-mate), [Bootstrap 5](https://getbootstrap.com/), [Font Awesome 6](https://fontawesome.com/)
-- **Styling**: Custom CSS, Starability Rating CSS
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend Runtime** | Node.js (v24 ES Modules), Express.js (v5.3) |
+| **Database & ODM** | MongoDB Atlas, Mongoose (v9.11) |
+| **Cloud Hosting** | Render (Web Service), Cloudinary API (Media Storage) |
+| **Geospatial & Maps** | Mapbox GL JS (v3.0), Mapbox Geocoding SDK |
+| **Authentication** | Passport.js, Passport-Local, Passport-Local-Mongoose |
+| **Session Management**| Express-Session, Connect-Mongo |
+| **Templating & UI** | EJS, EJS-Mate, Bootstrap 5, FontAwesome 6 |
+| **Validation** | Joi Schema Validator |
 
 ---
 
-## 📁 Project Structure
+## 📁 Project Architecture
 
 ```text
-Project-wanderlust/
+RoamHaven/
 ├── models/
 │   ├── data.js               # Enriched 33-item sample dataset with categories & coordinates
 │   ├── listing.js            # Mongoose Schema with category enum & GeoJSON geometry
-│   ├── review.js             # Mongoose Schema for reviews
-│   └── user.js               # Mongoose Schema for authentication
+│   ├── review.js             # Mongoose Schema for reviews (1-5 star validation)
+│   └── user.js               # Mongoose Schema for Passport authentication
 ├── public/
 │   ├── css/
-│   │   ├── rating.css        # Starability 5-star rating styles
-│   │   └── style.css         # Custom layout, search, filters & cards styling
+│   │   ├── rating.css        # Starability slot pure CSS animation
+│   │   └── style.css         # Dark/light theme properties, palette accents & layout
 │   └── js/
-│       ├── formValidation.js # Client-side Bootstrap validation
-│       └── map.js            # Mapbox GL JS map initializer & popup logic
+│       ├── formValidation.js # Bootstrap client-side form validation
+│       ├── map.js            # Mapbox map initializer & theme-synchronized marker
+│       ├── priceTax.js       # Live listing form tax calculator preview
+│       ├── taxToggle.js      # Global tax switch with localStorage persistence
+│       └── theme.js          # Zero-flicker theme engine (6 colors + dark mode)
 ├── routes/
-│   ├── listingRoute.js       # Search, category filter, pagination & geocoding CRUD routes
-│   ├── reviewRoue.js         # Review creation & deletion routes
-│   └── userRoute.js          # Authentication routes (/signup, /login, /logout)
+│   ├── listingRoute.js       # RESTful router.route() for listing CRUD & pagination
+│   ├── reviewRoue.js         # RESTful router.route() for review CRUD
+│   └── userRoute.js          # RESTful router.route() for user auth (/signup, /login, /logout)
 ├── utils/
-│   ├── ExpressError.js       # Custom error class
-│   └── wrapAsync.js          # Asynchronous error handler
+│   ├── ExpressError.js       # Centralized error class
+│   └── wrapAsync.js          # Async route wrapper for exception handling
 ├── views/
 │   ├── includes/
 │   │   ├── flashMessages.ejs # Dismissible Bootstrap flash banners
-│   │   ├── footer.ejs        # Reusable footer component
-│   │   └── navbar.ejs        # Navigation bar with destination search input
+│   │   ├── footer.ejs        # Footer with profile links & brand copyright
+│   │   └── navbar.ejs        # Navigation bar, search input & theme dropdown
 │   ├── layouts/
-│   │   └── boilerplate.ejs   # Base layout with Mapbox CDN & CSS assets
+│   │   └── boilerplate.ejs   # Base layout with SVG compass favicon & theme pre-hydration
 │   ├── Listings/
-│   │   ├── create.ejs        # Listing creation & edit form with category dropdown
+│   │   ├── create.ejs        # Listing creation & edit form with live tax calculator
 │   │   ├── error.ejs         # Centralized error page
-│   │   ├── index.ejs         # Category slider, tax toggle, cards grid & pagination
-│   │   └── show.ejs          # Single listing details, reviews & interactive map
-│   └── Users/
-│       ├── login.ejs         # User login form
-│       └── signup.ejs        # User registration form
-├── .env                      # Local environment configuration (git-ignored)
-├── .gitignore                # Git ignore rules (node_modules, .env, .vscode)
-├── app.js                    # Express app initialization, MongoStore session & routing
-├── init_db.js                # Standalone database seeder script
-├── middleware.js             # Authorization middleware (isLoggedIn, isOwner, validateListing)
-├── package.json              # Project dependencies & Node engine definition
-├── schema.js                 # Joi validation schemas
+│   │   ├── index.ejs         # Listings grid, category filter strip & 5-way pagination
+│   │   └── show.ejs          # Listing details, aligned action buttons & Mapbox map
+│   ├── Users/
+│   │   ├── login.ejs         # Login form
+│   │   └── signup.ejs        # Registration form
+│   └── help.ejs              # Platform user guide & FAQ
+├── cloudConfig.js            # Cloudinary storage bridge & upload configuration
+├── init_db.js                # Database seeder script
+├── middleware.js             # Auth middleware (isLoggedIn, isOwner, Joi validation)
+├── schema.js                 # Joi server-side validation schemas
+├── app.js                    # Express app initialization, sessions & routing
+├── package.json              # Project dependencies & scripts
 └── README.md                 # Project documentation
 ```
 
 ---
 
-## 🌐 RESTful Endpoints
+## 🌐 RESTful API Endpoints
 
 ### 🏡 Listings (`/Listings`)
 
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/Listings` | Public | Paginated listings with search (`?search=`) and category (`?category=`) filters |
-| `GET` | `/Listings/new` | Logged In | Render form to create a new listing |
-| `POST` | `/Listings` | Logged In | Geocode location, assign owner, and save new listing |
-| `GET` | `/Listings/:id` | Public | Render listing detail view with interactive Mapbox map & reviews |
-| `GET` | `/Listings/:id/edit` | Owner Only | Render edit form for existing listing |
-| `PATCH` | `/Listings/:id` | Owner Only | Update listing details and re-geocode if location changed |
-| `DELETE` | `/Listings/:id` | Owner Only | Delete listing and cascade delete associated reviews |
+| `GET` | `/Listings` | Public | Paginated listings with search (`?search=`), category filter (`?category=`), and page index |
+| `POST` | `/Listings` | Logged In | Upload image to Cloudinary, geocode coordinates, and create listing |
+| `GET` | `/Listings/new` | Logged In | Render listing creation form |
+| `GET` | `/Listings/:id` | Public | Render detail view with Mapbox map and reviews |
+| `PATCH` | `/Listings/:id` | Owner Only | Update listing details, replace Cloudinary image, and re-geocode coordinates |
+| `DELETE` | `/Listings/:id` | Owner Only | Delete listing, remove Cloudinary image, and cascade delete reviews |
+| `GET` | `/Listings/:id/edit` | Owner Only | Render listing edit form |
 
 ### ⭐ Reviews (`/Listings/:id/reviews`)
 
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/Listings/:id/reviews` | Logged In | Submit a new 1-5 star review and comment |
-| `DELETE` | `/Listings/:id/reviews/:reviewId` | Author Only | Delete review from listing and database |
+| `POST` | `/Listings/:id/reviews` | Logged In | Submit a new rating (1–5 stars) and review comment |
+| `DELETE` | `/Listings/:id/reviews/:reviewId` | Author Only | Delete review and remove reference from listing |
 
 ### 🔐 Authentication (`/`)
 
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/signup` | Public | Render user registration page |
-| `POST` | `/signup` | Public | Register new user account |
-| `GET` | `/login` | Public | Render login page |
-| `POST` | `/login` | Public | Authenticate user credentials and create session |
-| `GET` | `/logout` | Logged In | Terminate user session |
+| `GET` | `/signup` | Public | Render registration form |
+| `POST` | `/signup` | Public | Register new user account and log in |
+| `GET` | `/login` | Public | Render login form |
+| `POST` | `/login` | Public | Authenticate user and initialize session |
+| `GET` | `/logout` | Logged In | Destroy user session and redirect |
 
 ---
 
-## ⚙️ Getting Started
+## ⚙️ Installation & Local Setup
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (`v20.0.0` or higher)
-- [MongoDB](https://www.mongodb.com/) running locally or a [MongoDB Atlas](https://cloud.mongodb.com/) cluster
-
-### 1. Installation
-
+### 1. Clone Repository
 ```bash
-git clone https://github.com/bharadwajgadepalli02/Project-wanderlust.git
-cd Project-wanderlust
+git clone https://github.com/bharadwajgadepalli02/RoamHaven.git
+cd RoamHaven
 npm install
 ```
 
-### 2. Environment Variables Configuration
-
-Configure your `.env` file in the project root:
-
+### 2. Environment Configuration
+Create a `.env` file in the root directory:
 ```env
 PORT=8080
-ATLASDB_URL=mongodb://127.0.0.1:27017/wanderlust
-SECRET=your_session_secret_key
+ATLASDB_URL=mongodb+srv://<username>:<password>@cluster0.xyz.mongodb.net/roamhaven?retryWrites=true&w=majority
+SECRET=your_super_secret_session_key
 MAP_TOKEN=your_mapbox_public_token
-CLOUD_NAME=
-CLOUD_API_KEY=
-CLOUD_API_SECRET=
+CLOUD_NAME=your_cloudinary_cloud_name
+CLOUD_API_KEY=your_cloudinary_api_key
+CLOUD_API_SECRET=your_cloudinary_api_secret
 ```
 
 ### 3. Seed Database
-
-Seed the database with sample listings, category tags, and geographic coordinates:
-
+Populate your MongoDB database with the enriched 33-item dataset:
 ```bash
 node init_db.js
 ```
 
-### 4. Run Locally
-
+### 4. Start Application
 ```bash
 node app.js
 ```
-
-Access the application in your browser at `http://localhost:8080/Listings`.
+Open [http://localhost:8080](http://localhost:8080) in your browser.
 
 ---
 
-## 🚀 Deployment Guide (MongoDB Atlas & Render)
+## 🚀 Deployment Guide (Render)
 
-### 1. MongoDB Atlas Setup
-1. Create a free cluster on [MongoDB Atlas](https://cloud.mongodb.com/).
-2. Under **Database Access**, create a user with read/write privileges.
-3. Under **Network Access**, add IP `0.0.0.0/0` (allow access from anywhere).
-4. Click **Connect** -> **Drivers** and copy your connection string:
-   `mongodb+srv://<username>:<password>@cluster0.xyz.mongodb.net/wanderlust?retryWrites=true&w=majority`
-5. Seed your cloud database once:
-   ```bash
-   ATLASDB_URL="your-atlas-connection-string" node init_db.js
-   ```
-
-### 2. Render Deployment
-1. Connect your GitHub repository to [Render](https://render.com/).
-2. Create a new **Web Service**.
-3. Settings:
-   - **Environment**: `Node`
+1. Connect your repository to **[Render](https://render.com/)**.
+2. Create a **New Web Service**:
+   - **Runtime**: `Node`
    - **Build Command**: `npm install`
    - **Start Command**: `node app.js`
-4. In the **Environment Variables** section on Render, add:
-   - `ATLASDB_URL`: Your MongoDB Atlas connection URI
-   - `SECRET`: A secure random secret string
-   - `MAP_TOKEN`: Your Mapbox public access token
+3. Under **Environment Variables**, add:
+   - `NODE_ENV` = `production`
+   - `PORT` = `8080`
+   - `ATLASDB_URL` = `<your-mongodb-atlas-uri>`
+   - `SECRET` = `<your-session-secret>`
+   - `MAP_TOKEN` = `<your-mapbox-token>`
+   - `CLOUD_NAME` = `<your-cloudinary-name>`
+   - `CLOUD_API_KEY` = `<your-cloudinary-key>`
+   - `CLOUD_API_SECRET` = `<your-cloudinary-secret>`
+4. Deploy the service to get your live platform link.
 
 ---
 
 ## 👤 Author
 
 **Bharadwaj Gadepalli**
-- GitHub: [@bharadwajgadepalli02](https://github.com/bharadwajgadepalli02)
+- **GitHub:** [@bharadwajgadepalli02](https://github.com/bharadwajgadepalli02)
+- **LinkedIn:** [Bharadwaj Gadepalli](https://www.linkedin.com/in/bharadwaj-gadepalli-0ab474245/)
